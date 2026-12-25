@@ -26,7 +26,7 @@ jobs:
           items = []
           for root, dirs, files in os.walk('.'):
               # 跳过隐藏目录、bak 目录和 node_modules
-              dirs[:] = [d for d in dirs if not excluded(d) and d != 'node_modules']
+              dirs[:] = [d for d in dirs if not excluded(d) and d not in ('node_modules', 'example')]
 
               for f in files:
                   if not f.endswith('.html'):
