@@ -1,0 +1,96 @@
+name: 自动生成导航索引页
+
+on:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 从模板生成 index.html（含导航数据）
+        run: |
+          python3 << 'PYEOF'
+          import os, json
+
+          # ---------- 扫描所有 HTML 文件 ----------
+          def excluded(name):
+              low = name.lower()
+              return name.startswith('.') or 'bak' in low
+
+          items = []
+          for root, dirs, files in os.walk('.'):
+              # 跳过隐藏目录、bak 目录和 node_modules
+              dirs[:] = [d for d in dirs if not excluded(d) and d != 'node_modules']
+
+              for f in files:
+                  if not f.endswith('.html'):
+                      continue
+                  if excluded(f):
+                      continue
+
+                  path = os.path.join(root, f)
+                  # 去掉开头的 ./
+                  if path.startswith('./'):
+                      path = path[2:]
+                  else:
+                      path = path
+
+                  # 跳过 index.html 和模板自身
+                  if path in ('index.html', 'nav-template.html'):
+                      continue
+
+                  dirpart = os.path.dirname(path)
+                  filepart = os.path.splitext(f)[0]
+
+                  if filepart == 'index' and dirpart:
+                      # 子目录下的 index.html → 视为文件夹
+                      name = os.path.basename(dirpart)
+                      items.append([path, name, 'folder'])
+                  elif dirpart == '.' or dirpart == '':
+                      # 根目录下的独立文件
+                      name = filepart
+                      items.append([path, name, 'file'])
+                  else:
+                      # 子目录下的非 index 文件
+                      name = filepart
+                      items.append([path, name, 'file'])
+
+          # 排序：文件夹在前，按名称排序
+          items.sort(key=lambda x: (0 if x[2] == 'folder' else 1, x[1]))
+
+          # ---------- 读取模板，注入数据 ----------
+          template_path = 'nav-template.html'
+          if not os.path.exists(template_path):
+              print("错误: 找不到 nav-template.html 模板文件")
+              exit(1)
+
+          with open(template_path, 'r', encoding='utf-8') as f:
+              template = f.read()
+
+          data_json = json.dumps(items, ensure_ascii=False, indent=2)
+          output = template.replace('__NAV_DATA__', data_json)
+
+          with open('index.html', 'w', encoding='utf-8') as f:
+              f.write(output)
+
+          count = len(items)
+          print(f"已生成 index.html，共收录 {count} 个条目")
+          PYEOF
+
+      - name: 校验 index.html 是否过期（仅检查，不提交不推送）
+        run: |
+          if git diff --exit-code index.html; then
+            echo "✅ index.html 已是最新，无需更新。"
+          else
+            echo ""
+            echo "⚠️  index.html 已过时！"
+            echo "请在本地运行 generate-index-local.ps1 后重新推送，"
+            echo "或直接使用 push.ps1 一键推送（已内置自动生成功能）。"
+            echo "::warning::index.html 已过时，建议在本地运行 generate-index-local.ps1 后重新推送"
+          fi
