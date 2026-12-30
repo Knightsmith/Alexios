@@ -3,700 +3,566 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alexios</title>
+    <title>Alexios · 页面导航</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231d1d1f'/%3E%3Ctext%20x='32'%20y='45'%20text-anchor='middle'%20font-size='40'%20font-weight='700'%20fill='%23ffffff'%20font-family='Microsoft%20YaHei,sans-serif'%3E%E5%B1%BF%3C/text%3E%3C/svg%3E">
     <style>
+        :root {
+            --ink: #1d1d1f;
+            --sub: #6e6e73;
+            --blue: #0071e3;
+            --blue-hover: #0077ed;
+            --bg: #ffffff;
+            --card: #ffffff;
+            --line: #d2d2d7;
+            --soft: #e8e8ed;
+            --soft-hover: #e2e2e8;
+        }
 
-        /* ========== Apple 官网风格 · 极简白灰 / 毛玻璃 / 蓝色胶囊 ========== */
-        :root{
-            --ink:#1d1d1f; --sub:#6e6e73; --blue:#0071e3; --blue-hover:#0077ed;
-            --bg:#f5f5f7; --card:#ffffff; --line:#d2d2d7; --soft:#e8e8ed;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--ink);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-        *{margin:0;padding:0;box-sizing:border-box}
-        html{scroll-behavior:smooth}
-        body{
-            font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;
-            color:var(--ink);background:var(--bg);line-height:1.47;
-            -webkit-font-smoothing:antialiased;min-height:100vh;
-            display:flex;flex-direction:column;
-        }
-        .ico{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex:none}
-        a{color:var(--blue);text-decoration:none}
+        button, input { font-family: inherit; }
+        button { cursor: pointer; }
+        a { color: inherit; text-decoration: none; }
+        .wrap { max-width: 980px; margin: 0 auto; width: 100%; padding: 0 22px; }
 
-        /* 全局毛玻璃导航 */
-        .site-header{
-            position:sticky;top:0;z-index:50;flex-shrink:0;
-            background:rgba(255,255,255,.8);
-            backdrop-filter:saturate(180%) blur(20px);
-            -webkit-backdrop-filter:saturate(180%) blur(20px);
-            border-bottom:1px solid rgba(0,0,0,.08);
-        }
-        .header-inner{
-            max-width:1024px;margin:0 auto;height:44px;padding:0 22px;
-            display:flex;align-items:center;justify-content:space-between;
-            font-size:12px;color:var(--ink);
-        }
-        .logo-area{display:flex;align-items:center;gap:1.5rem;cursor:pointer;user-select:none}
-        .logo-icon{color:var(--ink);font-size:1.05rem;display:flex;align-items:center}
-        .logo-text{font-size:14px;font-weight:600;letter-spacing:-.01em}
-        .logo-badge{
-            font-size:11px;color:var(--sub);background:var(--soft);
-            padding:.1rem .6rem;border-radius:980px;max-width:180px;
-            overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-        }
-        .header-stats{display:flex;align-items:center;gap:1.1rem;color:var(--sub)}
-        .header-stats .ico{color:var(--ink);margin-right:.25rem;font-size:.85rem}
-        .header-stats strong{color:var(--ink)}
-        .refresh-btn{
-            display:inline-flex;align-items:center;gap:.3rem;
-            background:var(--blue);color:#fff;border:none;border-radius:980px;
-            padding:.28rem .85rem;font-size:11px;cursor:pointer;transition:background .2s;
-        }
-        .refresh-btn:hover{background:var(--blue-hover)}
-        .refresh-btn.loading{opacity:.7;pointer-events:none}
-        .refresh-btn.loading .ico{animation:spin .8s linear infinite}
-        @keyframes spin{to{transform:rotate(360deg)}}
+        /* 单色线性图标（iconfont · 24x24 网格线性图标字体集） */
+        .ic { width: 16px; height: 16px; display: inline-block; vertical-align: -3px; flex: none; fill: currentColor; }
+        .ic-lg { width: 18px; height: 18px; vertical-align: -4px; }
 
-        /* 二级导航条 */
-        .sub-nav{
-            background:rgba(255,255,255,.72);
-            backdrop-filter:saturate(180%) blur(20px);
-            -webkit-backdrop-filter:saturate(180%) blur(20px);
-            border-bottom:1px solid rgba(0,0,0,.06);
+        /* 顶部栏 */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
         }
-        .sub-nav-inner{
-            max-width:1024px;margin:0 auto;padding:.7rem 22px;
-            display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+        .topbar-inner {
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
         }
-        .sub-nav-title{font-size:19px;font-weight:600;letter-spacing:-.01em}
-        .sub-nav-right{display:flex;align-items:center;gap:1rem}
-        .search-area{margin:0}
-        .search-wrapper{position:relative;width:240px}
-        .search-wrapper>.ico{
-            position:absolute;left:.75rem;top:50%;transform:translateY(-50%);
-            color:var(--sub);font-size:.85rem;pointer-events:none;
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: none;
+            border: none;
+            padding: 4px 0;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--ink);
         }
-        .search-input{
-            width:100%;padding:.42rem .8rem .42rem 2.2rem;
-            background:var(--soft);border:1px solid transparent;border-radius:980px;
-            font-size:12px;color:var(--ink);outline:none;transition:all .2s;
+        .brand:hover { color: var(--blue); }
+        .brand-ic { width: 20px; height: 20px; flex: none; }
+        .topbar-right { display: flex; align-items: center; gap: 14px; }
+        .summary { font-size: 12px; color: var(--sub); white-space: nowrap; }
+        .topbar-actions { display: flex; align-items: center; gap: 12px; }
+        .topbar-actions .btn-text { font-size: 12px; }
+        .segmented { display: inline-flex; align-items: center; background: var(--soft); border-radius: 980px; padding: 2px; }
+        .seg {
+            border: none;
+            background: none;
+            padding: 3px 12px;
+            font-size: 12px;
+            color: var(--sub);
+            border-radius: 980px;
+            transition: background .15s, color .15s;
         }
-        .search-input::placeholder{color:var(--sub)}
-        .search-input:focus{background:#fff;border-color:var(--blue)}
-        .search-clear{
-            position:absolute;right:.45rem;top:50%;transform:translateY(-50%);
-            background:none;border:none;color:var(--sub);cursor:pointer;
-            padding:.2rem;font-size:.75rem;display:none;
-        }
-        .search-clear.visible{display:block}
+        .seg.active { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
 
-        /* Hero */
-        .hero{
-            max-width:1024px;margin:0 auto;padding:4.5rem 22px 3rem;text-align:center;
+        /* Apple 胶囊主按钮 + 文字链接 */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--blue);
+            color: #ffffff;
+            border: none;
+            border-radius: 980px;
+            padding: 5px 14px;
+            font-size: 12px;
+            font-weight: 400;
+            transition: background 0.15s;
         }
-        .hero-eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--blue);text-transform:uppercase;margin-bottom:.8rem}
-        .hero h1{
-            font-size:clamp(40px,7vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1.08;
-            color:var(--ink);
+        .btn-primary:hover { background: var(--blue-hover); }
+        .btn-primary.loading { opacity: 0.7; pointer-events: none; }
+        .btn-text {
+            background: none;
+            border: none;
+            padding: 3px 2px;
+            font-size: 12px;
+            color: var(--blue);
         }
-        .hero p{font-size:clamp(17px,2.2vw,21px);color:var(--sub);margin-top:1rem;font-weight:400}
-        .hero-actions{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-top:1.8rem}
-        .btn-blue{
-            display:inline-block;background:var(--blue);color:#fff;border:none;
-            border-radius:980px;padding:.62rem 1.5rem;font-size:14px;cursor:pointer;
-            transition:background .2s;
+        .btn-text:hover { text-decoration: underline; }
+        .btn-text[hidden] { display: none; }
+        .btn-text.muted { color: var(--sub); }
+        .btn-text.muted:hover { color: var(--blue); }
+
+        /* 顶部栏内的标题与搜索 */
+        .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .page-title {
+            font-size: 15px; font-weight: 600; letter-spacing: -.01em;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px;
         }
-        .btn-blue:hover{background:var(--blue-hover)}
-        .link-blue{font-size:14px;color:var(--blue);cursor:pointer}
-        .link-blue:hover{text-decoration:underline}
+        .page-title:empty { display: none; }
+        .search-box { display: flex; align-items: center; }
+        .search-box[hidden] { display: none; }
+        .search-field { position: relative; }
+        .search-field .ic {
+            position: absolute;
+            left: 9px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--sub);
+            pointer-events: none;
+        }
+        .search-input {
+            width: 210px;
+            padding: 5px 12px 5px 30px;
+            font-size: 12px;
+            color: var(--ink);
+            background: var(--soft);
+            border: 1px solid transparent;
+            border-radius: 980px;
+            outline: none;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .search-input::placeholder { color: var(--sub); }
+        .search-input:focus { background: var(--card); border-color: var(--blue); }
+        .search-input::-webkit-search-cancel-button { display: none; }
 
         /* 面包屑 */
-        .breadcrumb-bar{
-            max-width:1024px;margin:0 auto;padding:0 22px .9rem;
-            display:flex;align-items:center;gap:.45rem;font-size:13px;flex-shrink:0;color:var(--sub);
+        .breadcrumb {
+            display: none;
+            font-size: 13px;
+            color: var(--sub);
+            padding-top: 14px;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
         }
-        .breadcrumb-item{cursor:pointer;transition:color .15s}
-        .breadcrumb-item:hover{color:var(--blue)}
-        .breadcrumb-item.active{color:var(--ink);font-weight:600;cursor:default}
-        .breadcrumb-sep{color:var(--sub);opacity:.6}
+        .breadcrumb.visible { display: flex; }
+        .crumb { background: none; border: none; padding: 0; font-size: 13px; color: var(--blue); }
+        .crumb:hover { text-decoration: underline; }
+        .crumb.current { color: var(--ink); font-weight: 600; cursor: default; }
+        .crumb.current:hover { text-decoration: none; }
+        .crumb-sep { color: var(--sub); }
 
         /* 主内容 */
-        .main-content{max-width:1024px;margin:0 auto;padding:0 22px 3rem;flex:1;width:100%}
-        .view{display:none}
-        .view.active{display:block}
+        .main { flex: 1; padding-top: 52px; padding-bottom: 96px; }
+        .view { display: none; }
+        .view.active { display: block; }
 
-        /* 卡片网格 */
-        .item-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
-        .item-card{
-            background:var(--card);border:1px solid rgba(0,0,0,.04);border-radius:24px;
-            padding:1.75rem;cursor:pointer;position:relative;overflow:hidden;
-            box-shadow:0 4px 20px rgba(0,0,0,.03);
-            transition:transform .3s cubic-bezier(.25,.8,.25,1),box-shadow .3s;
+        /* Apple 风格白色圆角卡片网格 */
+        .fm-section { margin-bottom: 56px; }
+        .fm-head {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            padding: 0 2px 20px;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.022em;
+            line-height: 1.15;
+            color: var(--ink);
         }
-        .item-card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(0,0,0,.09)}
-        .item-card:active{transform:translateY(-1px)}
-        .card-top{display:flex;align-items:center;gap:1.1rem;margin-bottom:1.6rem}
-        .item-avatar{
-            width:64px;height:64px;flex:none;border-radius:18px;
-            display:flex;align-items:center;justify-content:center;
-            font-size:1.6rem;font-weight:600;letter-spacing:-.02em;
-            background:linear-gradient(145deg,#f0f0f5,#e2e2e8);color:var(--ink);
+        .fm-head span:last-child { font-size: 17px; font-weight: 400; letter-spacing: 0; color: var(--sub); }
+        .tile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 16px;
         }
-        .item-info{flex:1;min-width:0}
-        .item-name{font-size:1.3rem;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
-        .item-path{font-size:12px;color:var(--sub);margin-top:.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-        .card-footer{
-            display:flex;align-items:center;justify-content:space-between;
-            padding-top:.95rem;border-top:1px solid var(--soft);
+        .tile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 28px 14px 24px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: var(--card);
+            color: var(--ink);
+            cursor: pointer;
+            text-align: center;
+            transition: border-color .2s, box-shadow .2s, transform .2s;
         }
-        .item-meta{display:flex;align-items:center;gap:.9rem;font-size:12px;color:var(--sub)}
-        .item-meta .ico{color:var(--sub);margin-right:.25rem}
-        .item-badge{
-            display:inline-flex;align-items:center;gap:.2rem;
-            font-size:13px;color:var(--blue);font-weight:400;
+        .tile:hover {
+            border-color: var(--blue);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, .08);
+            transform: translateY(-2px);
         }
-        .item-badge .ico{width:.85em;height:.85em}
-        .item-badge.file-badge{color:var(--blue)}
+        .tile:active { transform: none; }
+        .tile-icon {
+            width: 64px;
+            height: 64px;
+            display: block;
+            transition: transform .2s;
+        }
+        .tile-icon-img { width: 78px; height: 78px; object-fit: contain; }
+        .tile-icon-folder { width: 84px; height: 68px; }
+        .tile-badge {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            transition: transform .2s;
+        }
+        .tile:hover .tile-icon, .tile:hover .tile-badge { transform: scale(1.04); }
+        .tile-text { display: block; min-width: 0; max-width: 100%; }
+        .tile-name {
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.35;
+            color: var(--ink);
+            max-width: 100%;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            word-break: break-all;
+        }
+        .tile-sub { display: none; }
 
-        /* 详情视图 */
-        .detail-header{display:flex;align-items:center;gap:1rem;margin:1rem 0 1.6rem;flex-wrap:wrap}
-        .back-btn{
-            display:inline-flex;align-items:center;gap:.3rem;
-            background:none;border:none;color:var(--blue);font-size:14px;cursor:pointer;padding:.25rem 0;
+        /* 列表视图：仅文件区生效，更高的行 + 名称/路径 + 右侧箭头 */
+        body.list-mode .file-grid { grid-template-columns: 1fr; gap: 10px; }
+        body.list-mode .file-tile {
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 16px;
+            min-height: 78px;
+            padding: 14px 20px;
+            text-align: left;
         }
-        .back-btn:hover{text-decoration:underline}
-        .detail-title-area{display:flex;align-items:center;gap:1rem;flex:1;min-width:0}
-        .detail-avatar{
-            width:52px;height:52px;flex:none;border-radius:15px;
-            display:flex;align-items:center;justify-content:center;
-            font-size:1.35rem;font-weight:600;background:linear-gradient(145deg,#f0f0f5,#e2e2e8);color:var(--ink);
+        body.list-mode .file-tile .tile-icon { width: 48px; height: 48px; }
+        body.list-mode .file-tile .tile-badge { width: 48px; height: 48px; font-size: 18px; }
+        body.list-mode .file-tile .tile-text { flex: 1; text-align: left; }
+        body.list-mode .file-tile .tile-name { -webkit-line-clamp: 1; font-size: 16px; }
+        body.list-mode .file-tile .tile-sub {
+            display: block;
+            margin-top: 3px;
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--sub);
         }
-        .detail-title{font-size:1.75rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
-        .detail-subtitle{font-size:13px;color:var(--sub)}
+        body.list-mode .file-tile::after {
+            content: "›";
+            font-size: 22px;
+            line-height: 1;
+            color: var(--sub);
+            flex: none;
+        }
+        .fm-empty {
+            padding: 20px 4px;
+            font-size: 14px;
+            color: var(--sub);
+            text-align: left;
+        }
 
-        /* 子项与文件 */
-        .children-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem}
-        .child-card{
-            display:flex;align-items:center;gap:.9rem;padding:1rem 1.15rem;cursor:pointer;
-            background:var(--card);border:1px solid rgba(0,0,0,.04);border-radius:16px;
-            transition:all .2s;
+        .empty {
+            text-align: center;
+            padding: 48px 24px;
+            font-size: 15px;
+            color: var(--sub);
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
         }
-        .child-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.07);transform:translateY(-2px)}
-        .child-card.no-click{cursor:default}
-        .child-card.no-click:hover{box-shadow:none;transform:none}
-        .child-avatar{
-            width:42px;height:42px;flex:none;border-radius:12px;
-            display:flex;align-items:center;justify-content:center;
-            font-size:1.05rem;font-weight:600;background:var(--soft);color:var(--ink);
-        }
-        .child-info{flex:1;min-width:0}
-        .child-name{font-size:14px;font-weight:600;color:var(--ink)}
-        .child-meta{font-size:12px;color:var(--sub);margin-top:.1rem}
-        .child-arrow{color:var(--blue);font-size:.8rem;flex:none;transition:transform .2s}
-        .child-card:hover .child-arrow{transform:translateX(3px)}
+        .empty[hidden] { display: none; }
+        .group .empty { padding: 20px 24px; font-size: 13px; }
 
-        .section-divider{
-            display:flex;align-items:center;gap:.5rem;margin:1.8rem 0 .7rem;
-            font-size:12px;font-weight:600;color:var(--sub);letter-spacing:.04em;
+        @media (max-width: 900px) {
+            .topbar-inner { gap: 10px; }
+            .topbar-right { gap: 10px; min-width: 0; }
+            .summary { display: none; }
+            .search-box, .search-field { min-width: 0; }
+            .search-input { width: 170px; }
         }
-        .section-divider::after{content:"";flex:1;height:1px;background:var(--line)}
-        .file-list{display:flex;flex-direction:column;gap:.45rem}
-        .file-item{
-            display:flex;align-items:center;gap:.85rem;padding:.75rem 1.05rem;
-            background:var(--card);border:1px solid rgba(0,0,0,.04);border-radius:14px;
-            color:var(--ink);font-size:14px;transition:all .2s;
+        @media (max-width: 640px) {
+            .wrap { padding: 0 14px; }
+            .topbar-inner { height: 48px; gap: 8px; }
+            .brand { font-size: 15px; gap: 5px; }
+            .brand-ic { width: 18px; height: 18px; }
+            .topbar-right { gap: 8px; }
+            .topbar-actions { gap: 6px; }
+            .page-title, #topHomeBtn, #topTopBtn { display: none; }
+            .seg { padding: 3px 7px; font-size: 11px; }
+            .btn-primary { padding: 5px 10px; }
+            .search-field .ic { left: 8px; }
+            .search-input { width: 98px; padding: 5px 8px 5px 26px; font-size: 12px; }
+            .breadcrumb { padding-top: 10px; font-size: 12px; }
+            .main { padding-top: 32px; padding-bottom: 64px; }
+            .fm-section { margin-bottom: 36px; }
+            .fm-head { font-size: 22px; gap: 10px; padding-bottom: 14px; }
+            .fm-head span:last-child { font-size: 14px; }
+            .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .tile { gap: 8px; padding: 18px 8px 16px; border-radius: 16px; }
+            .tile-icon { width: 52px; height: 52px; }
+            .tile-icon-img { width: 64px; height: 64px; }
+            .tile-icon-folder { width: 64px; height: 52px; }
+            .tile-badge { width: 52px; height: 52px; font-size: 19px; }
+            .tile-name { font-size: 14px; }
+            body.list-mode .file-grid { gap: 8px; }
+            body.list-mode .file-tile { min-height: 68px; gap: 12px; padding: 12px 14px; }
+            body.list-mode .file-tile .tile-icon { width: 42px; height: 42px; }
+            body.list-mode .file-tile .tile-badge { width: 42px; height: 42px; font-size: 16px; }
+            body.list-mode .file-tile .tile-name { font-size: 15px; }
+            body.list-mode .file-tile .tile-sub { font-size: 11px; }
+            .empty { padding: 32px 16px; font-size: 14px; }
         }
-        .file-item:hover{box-shadow:0 6px 20px rgba(0,0,0,.07);transform:translateY(-1px)}
-        .file-item .file-icon{
-            width:32px;height:32px;flex:none;border-radius:9px;background:var(--soft);
-            display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:.8rem;
-        }
-        .file-item .file-name{flex:1;font-weight:500}
-        .file-item .file-ext{font-size:11px;color:var(--sub);background:var(--soft);padding:.1rem .45rem;border-radius:5px}
-
-        /* 空状态 */
-        .empty-state{text-align:center;padding:3.5rem 1.5rem;color:var(--sub)}
-        .empty-state>.ico{font-size:2.4rem;color:var(--sub);opacity:.45;margin-bottom:.8rem}
-        .empty-state p{font-size:15px}
-        .empty-state button{
-            margin-top:1rem;padding:.5rem 1.25rem;background:var(--blue);color:#fff;
-            border:none;border-radius:980px;font-size:13px;cursor:pointer;
-        }
-        .empty-state button:hover{background:var(--blue-hover)}
-
-        /* 页脚 */
-        .site-footer{background:var(--bg);border-top:1px solid var(--line);padding:1.1rem 0;flex-shrink:0}
-        .footer-inner{
-            max-width:1024px;margin:0 auto;padding:0 22px;display:flex;align-items:center;
-            justify-content:space-between;flex-wrap:wrap;gap:.8rem;font-size:11px;color:var(--sub);
-        }
-        .footer-left{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
-        .footer-copy strong{color:var(--ink);font-weight:600}
-        .footer-stats{display:flex;align-items:center;gap:.7rem}
-        .footer-stat{display:inline-flex;align-items:center;gap:.25rem}
-        .footer-stat strong{color:var(--ink)}
-        .footer-links{display:flex;align-items:center;gap:.9rem}
-        .footer-links a{color:var(--blue);cursor:pointer}
-        .footer-links a:hover{text-decoration:underline}
-        .footer-sep{color:var(--line)}
-
-        @media(max-width:900px){
-            .item-grid,.children-grid{grid-template-columns:repeat(2,1fr)}
-            .hero{padding:3rem 22px 2.2rem}
-        }
-        @media(max-width:640px){
-            .item-grid,.children-grid{grid-template-columns:1fr}
-            .header-inner{padding:0 16px}
-            .logo-area{gap:.8rem}
-            .logo-badge{display:none}
-            .header-stats span{display:none}
-            .sub-nav-inner{padding:.65rem 16px}
-            .search-wrapper{width:100%}
-            .sub-nav-right{width:100%}
-            .hero{padding:2.6rem 16px 2rem}
-            .main-content,.breadcrumb-bar{padding-left:16px;padding-right:16px}
-            .footer-inner{padding:0 16px}
+        @media (max-width: 380px) {
+            #brandBtn span { display: none; }
+            .search-input { width: 88px; }
+            .seg { padding: 3px 6px; }
+            .topbar-right { gap: 6px; }
         }
     </style>
 </head>
-
 <body>
-    <!-- 全局毛玻璃导航 -->
-    <header class="site-header">
-        <div class="header-inner">
-            <div class="logo-area" onclick="goHome()">
-                <span class="logo-icon"><span data-ico="compass"></span></span>
-                <span class="logo-text">Alexios</span>
-                <span class="logo-badge" id="levelBadge">首页</span>
+    <!-- iconfont 单色线性图标 + 渐变定义（不可用 display:none，否则 defs 引用失效） -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+        <symbol id="ic-folder" viewBox="0 0 1024 1024">
+            <path d="M970.666667 896H96a53.393333 53.393333 0 0 1-53.333333-53.333333V138.666667a53.393333 53.393333 0 0 1 53.333333-53.333334h296.08a52.986667 52.986667 0 0 1 37.713333 15.62l109.253334 109.253334a10.573333 10.573333 0 0 0 7.54 3.126666H970.666667a53.393333 53.393333 0 0 1 53.333333 53.333334v576a53.393333 53.393333 0 0 1-53.333333 53.333333zM96 128a10.666667 10.666667 0 0 0-10.666667 10.666667v704a10.666667 10.666667 0 0 0 10.666667 10.666666h874.666667a10.666667 10.666667 0 0 0 10.666666-10.666666V266.666667a10.666667 10.666667 0 0 0-10.666666-10.666667H546.586667a52.986667 52.986667 0 0 1-37.713334-15.62L399.62 131.126667a10.573333 10.573333 0 0 0-7.54-3.126667z"/>
+        </symbol>
+        <symbol id="ic-file" viewBox="0 0 1024 1024">
+            <path d="M842.666667 981.333333H181.333333a53.393333 53.393333 0 0 1-53.333333-53.333333V96a53.393333 53.393333 0 0 1 53.333333-53.333333h466.746667a52.986667 52.986667 0 0 1 37.713333 15.62l194.586667 194.586666a52.986667 52.986667 0 0 1 15.62 37.713334V928a53.393333 53.393333 0 0 1-53.333333 53.333333zM181.333333 85.333333a10.666667 10.666667 0 0 0-10.666666 10.666667v832a10.666667 10.666667 0 0 0 10.666666 10.666667h661.333334a10.666667 10.666667 0 0 0 10.666666-10.666667V298.666667h-160a53.393333 53.393333 0 0 1-53.333333-53.333334V85.333333z m501.333334 30.166667V245.333333a10.666667 10.666667 0 0 0 10.666666 10.666667h129.833334z m21.333333 652.5H320a21.333333 21.333333 0 0 1 0-42.666667h384a21.333333 21.333333 0 0 1 0 42.666667z m0-213.333333H320a21.333333 21.333333 0 0 1 0-42.666667h384a21.333333 21.333333 0 0 1 0 42.666667zM490.666667 298.666667H320a21.333333 21.333333 0 0 1 0-42.666667h170.666667a21.333333 21.333333 0 0 1 0 42.666667z"/>
+        </symbol>
+        <symbol id="ic-search" viewBox="0 0 1024 1024">
+            <path d="M932.42 902.246667L792 761.793333A403.84 403.84 0 0 0 896 490.666667c0-223.86-181.473333-405.333333-405.333333-405.333334S85.333333 266.806667 85.333333 490.666667s181.473333 405.333333 405.333333 405.333334 405.333333-181.833333 405.333334-405.333334a403.84 403.84 0 0 0 271.126666-104l140.453334 140.453333a21.333333 21.333333 0 0 0 30.173333-30.173333zM128 490.666667c0-200.293333 162.373333-362.666667 362.666667-362.666667s362.666667 162.373333 362.666666 362.666667-162.373333 362.666667-362.666666 362.666666-362.666667-162.373333-362.666667-362.666666z"/>
+        </symbol>
+        <symbol id="ic-refresh" viewBox="0 0 1024 1024">
+            <path d="M533.333333 981.333333a447.806667 447.806667 0 0 1-362.666666-184.9V917.333333a21.333333 21.333333 0 0 1-42.666667 0v-213.333333a21.333333 21.333333 0 0 1 21.333333-21.333333h213.333334a21.333333 21.333333 0 0 1 0 42.666666H176.246667c70.893333 132 206.193333 213.333333 357.086666 213.333334 223.5 0 405.333333-181.833333 405.333334-405.333334a21.333333 21.333333 0 0 1 42.666666 0 447.64 447.64 0 0 1-448 448zM106.666667 554.666667a21.333333 21.333333 0 0 1-21.333334-21.333334 448 448 0 0 1 810.666667-263.106666V149.333333a21.333333 21.333333 0 0 1 42.666667 0v213.333334a21.333333 21.333333 0 0 1-21.333334 21.333333h-213.333333a21.333333 21.333333 0 0 1 0-42.666667h186.42C819.526667 209.333333 684.226667 128 533.333333 128c-223.5 0-405.333333 181.833333-405.333333 405.333333a21.333333 21.333333 0 0 1-21.333333 21.333334z"/>
+        </symbol>
+        <!-- 柔和渐变图标 -->
+        <defs>
+            <linearGradient id="tg-folder-back" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffe29c"/><stop offset="1" stop-color="#f7ba46"/>
+            </linearGradient>
+            <linearGradient id="tg-folder-front" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffd982"/><stop offset="1" stop-color="#eca328"/>
+            </linearGradient>
+            <linearGradient id="tg-paper" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f2f4f9"/>
+            </linearGradient>
+            <linearGradient id="tg-blue" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#52adff"/><stop offset="1" stop-color="#0066d6"/>
+            </linearGradient>
+            <linearGradient id="tg-violet" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#8794ff"/><stop offset="1" stop-color="#4b55d4"/>
+            </linearGradient>
+            <linearGradient id="tg-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8fe2ff"/><stop offset="1" stop-color="#4aa6ec"/>
+            </linearGradient>
+            <filter id="tg-shadow" x="-15%" y="-15%" width="130%" height="140%">
+                <feDropShadow dx="0" dy="1.5" stdDeviation="1.4" flood-color="#1d1d1f" flood-opacity=".14"/>
+            </filter>
+        </defs>
+        <symbol id="ic-tile-folder" viewBox="0 0 658 526">
+            <path d="M127 93H228c14 0 22 6 32 17l16 19c6 6 14 7 24 7h174c18 0 32 14 32 32v196c0 16-12 30-28 30H130c-18 0-33-14-33-32V125c0-18 13-32 30-32z" fill="#ecad01"/>
+            <path d="M186 182h321c33 0 53 20 53 52l-38 166c-5 20-20 32-40 32H128c-23 0-36-16-30-39l50-183c6-20 18-28 38-28z" fill="#ffd400"/>
+        </symbol>
+        <symbol id="ic-tile-doc" viewBox="0 0 64 64">
+            <g filter="url(#tg-shadow)">
+                <path d="M14 7h23l13 13v34a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z" fill="url(#tg-paper)" stroke="#d8dde6" stroke-width="1.1"/>
+                <path d="M37 7v10a3 3 0 0 0 3 3h10" fill="none" stroke="#cbd2de" stroke-width="1.1"/>
+            </g>
+            <path d="M17 30h26M17 36h26M17 42h18" stroke="#c2cad8" stroke-width="1.8" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="ic-tile-html" viewBox="0 0 64 64">
+            <g filter="url(#tg-shadow)">
+                <path d="M14 7h23l13 13v34a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z" fill="url(#tg-paper)" stroke="#d8dde6" stroke-width="1.1"/>
+                <path d="M37 7v10a3 3 0 0 0 3 3h10" fill="none" stroke="#cbd2de" stroke-width="1.1"/>
+            </g>
+            <rect x="16" y="25" width="30" height="24" rx="5" fill="url(#tg-blue)"/>
+            <path d="M25 33l-3.5 4 3.5 4M37 33l3.5 4-3.5 4M33 31l-2 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="ic-tile-script" viewBox="0 0 64 64">
+            <g filter="url(#tg-shadow)">
+                <path d="M14 7h23l13 13v34a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z" fill="url(#tg-paper)" stroke="#d8dde6" stroke-width="1.1"/>
+                <path d="M37 7v10a3 3 0 0 0 3 3h10" fill="none" stroke="#cbd2de" stroke-width="1.1"/>
+            </g>
+            <rect x="16" y="25" width="30" height="24" rx="5" fill="url(#tg-violet)"/>
+            <path d="M22 33l4 4-4 4M29 41h11" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="ic-tile-image" viewBox="0 0 64 64">
+            <g filter="url(#tg-shadow)">
+                <path d="M14 7h23l13 13v34a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z" fill="url(#tg-paper)" stroke="#d8dde6" stroke-width="1.1"/>
+                <path d="M37 7v10a3 3 0 0 0 3 3h10" fill="none" stroke="#cbd2de" stroke-width="1.1"/>
+            </g>
+            <rect x="16" y="25" width="30" height="24" rx="5" fill="url(#tg-sky)"/>
+            <circle cx="24" cy="32" r="2.6" fill="#fff6d6"/>
+            <path d="M16 49l9-10 6 6 5-5 10 9z" fill="#fff" fill-opacity=".72"/>
+        </symbol>
+    </svg>
+
+    <header class="topbar">
+        <div class="wrap topbar-inner">
+            <div class="topbar-left">
+                <button class="brand" id="brandBtn" type="button">
+                    <svg class="brand-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="4"/>
+                        <path d="M9 3v18"/>
+                        <circle cx="6" cy="8.5" r="0.9" fill="currentColor" stroke="none"/>
+                        <circle cx="6" cy="13" r="0.9" fill="currentColor" stroke="none"/>
+                        <path d="M12.5 8.5h5M12.5 13h5"/>
+                    </svg>
+                    <span>Alexios</span>
+                </button>
+                <h1 class="page-title" id="pageTitle"></h1>
             </div>
-            <div class="header-stats">
-                <span><span data-ico="folder"></span><strong id="totalFolders">0</strong> 文件夹</span>
-                <span><span data-ico="file-code"></span><strong id="totalFiles">0</strong> 页面</span>
-                <button class="refresh-btn" id="refreshBtn" onclick="refreshFromGithub()" title="从 GitHub 获取最新文件列表"><span data-ico="sync-alt"></span> 刷新</button>
+            <div class="topbar-right">
+                <span class="summary" id="topSummary"></span>
+                <div class="search-box" id="searchBox">
+                    <div class="search-field">
+                        <svg class="ic"><use href="#ic-search"></use></svg>
+                        <input class="search-input" id="searchInput" type="search" placeholder="搜索页面或类目" autocomplete="off">
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <div class="segmented" id="viewSwitch" role="group" aria-label="文件显示方式" title="切换文件的卡片 / 列表样式">
+                        <button class="seg" data-mode="grid" type="button">卡片</button>
+                        <button class="seg active" data-mode="list" type="button">列表</button>
+                    </div>
+                    <button class="btn-text muted" id="clearSearchBtn" type="button" hidden>清除</button>
+                    <button class="btn-text muted" id="topHomeBtn" type="button">首页</button>
+                    <button class="btn-text muted" id="topTopBtn" type="button">顶部</button>
+                    <button class="btn-primary" id="refreshBtn" type="button">
+                        <svg class="ic"><use href="#ic-refresh"></use></svg><span>刷新</span>
+                    </button>
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- 二级导航条 -->
-    <div class="sub-nav">
-        <div class="sub-nav-inner">
-            <div class="sub-nav-title">页面导航</div>
-            <div class="sub-nav-right">
-                <div class="search-area" id="searchArea">
-                    <div class="search-wrapper">
-                        <span data-ico="search"></span>
-                        <input class="search-input" id="searchInput" placeholder="搜索页面或文件夹…" oninput="handleSearch(this.value)">
-                        <button class="search-clear" id="searchClear" onclick="clearSearch()"><span data-ico="times"></span></button>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="wrap">
+        <nav class="breadcrumb" id="breadcrumb"></nav>
     </div>
 
-    <!-- Hero -->
-    <section class="hero">
-        <div class="hero-eyebrow">Alexios · Pages</div>
-        <h1>所有页面，尽在一处。</h1>
-        <p>AI 生成的页面集合，自动整理成清晰的导航索引。</p>
-        <div class="hero-actions">
-            <button class="btn-blue" onclick="document.getElementById('homeGrid').scrollIntoView({behavior:'smooth'})">浏览页面</button>
-            <span class="link-blue" onclick="refreshFromGithub()">刷新列表 ›</span>
-        </div>
-    </section>
-
-    <!-- 面包屑 -->
-    <div class="breadcrumb-bar" id="breadcrumbBar">
-        <span class="breadcrumb-item active" id="bcHome" onclick="goHome()">首页</span>
-        <span id="bcExtra"></span>
-    </div>
-
-    <!-- 主内容区 -->
-    <div class="main-content">
-        <div class="view active" id="viewHome">
-            <div class="item-grid" id="homeGrid"></div>
-            <div class="empty-state" id="emptyHome" style="display:none;">
-                <span data-ico="inbox"></span>
-                <p id="emptyHomeMsg">暂无内容</p>
-                <button onclick="clearSearch()">清除筛选</button>
-            </div>
-        </div>
-
-        <div class="view" id="viewDetail">
-            <div class="detail-header">
-                <button class="back-btn" id="detailBackBtn" onclick="goBack()"><span data-ico="arrow-left"></span> 返回</button>
-                <div class="detail-title-area">
-                    <div class="detail-avatar" id="detailAvatar">✦</div>
-                    <div>
-                        <div class="detail-title" id="detailTitle"></div>
-                        <div class="detail-subtitle" id="detailSubtitle"></div>
-                    </div>
-                </div>
-            </div>
-            <div id="detailContent"></div>
-            <div class="empty-state" id="emptyDetail" style="display:none;">
-                <span data-ico="folder-open"></span>
-                <p>该目录为空</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- 页脚 -->
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <div class="footer-left">
-                <div class="footer-copy">© 2026 <strong>Knightsmith</strong> · 自动生成</div>
-                <div class="footer-stats">
-                    <span class="footer-stat"><span data-ico="folder"></span> <strong id="ftFolders">0</strong> 文件夹</span>
-                    <span class="footer-stat"><span data-ico="file"></span> <strong id="ftFiles">0</strong> 页面</span>
-                </div>
-            </div>
-            <div class="footer-right">
-                <div class="footer-links">
-                    <a onclick="goHome()"><span data-ico="home"></span> 首页</a>
-                    <span class="footer-sep">|</span>
-                    <a onclick="scrollToTop()"><span data-ico="arrow-up"></span> 顶部</a>
-                </div>
-            </div>
-        </div>
-    </footer>
+    <main class="wrap main">
+        <section class="view active" id="viewHome">
+            <div id="homeList"></div>
+            <div class="empty" id="homeEmpty" hidden>没有找到匹配的页面</div>
+        </section>
+        <section class="view" id="viewDetail">
+            <div id="detailList"></div>
+            <div class="empty" id="detailEmpty" hidden>该类目下暂无内容</div>
+        </section>
+    </main>
 
     <script>
-    // ================================================================
-    // 导航数据结构（由 GitHub Actions 自动注入）
-    // 格式: [[path, name, type], ...]
-    //   path: 相对路径
-    //   name: 显示名称
-    //   type: "folder" | "file"
-    // ================================================================
+    // 导航数据（由 GitHub Actions 或本地脚本注入）
+    // 格式: [[path, name, type], ...]  type: "folder" | "file"
+    var NAV_ITEMS = [["血宴/index.html","血宴","folder"],["游戏模仿/lucky-draw.html","lucky-draw","file"],["血宴/3d模型/generated_model_20261230_viewer.html","generated_model_20261230_viewer","file"]];
 
-    // ================================================================
-    // 爆料站风格内联矢量图标
-    // ================================================================
-    var ICON_PATHS = {
-        'compass': '<polygon points="12,2 21,12 12,22 3,12"/><path d="M12 7v10M7 12h10"/>',
-        'folder': '<path d="M3 6h6l2 2h10v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',
-        'folder-open': '<path d="M3 7h6l2 2h9v10H3z"/><path d="M3 19l2-8h16"/>',
-        'file': '<path d="M14 2H6a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7z"/><path d="M14 2v5h5"/>',
-        'file-code': '<path d="M14 2H6a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7z"/><path d="M14 2v5h5M10 13l-2 2 2 2M14 13l2 2-2 2"/>',
-        'file-lines': '<path d="M14 2H6a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7z"/><path d="M14 2v5h5M8 13h8M8 17h6"/>',
-        'sync-alt': '<path d="M20 11a8 8 0 0 0-14-4L4 9"/><path d="M4 5v4h4"/><path d="M4 13a8 8 0 0 0 14 4l2-2"/><path d="M20 19v-4h-4"/>',
-        'search': '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
-        'times': '<path d="M6 6l12 12M18 6L6 18"/>',
-        'inbox': '<path d="M3 13l2-9h14l2 9v7H3z"/><path d="M3 13h5l1.5 3h5L16 13h5"/>',
-        'arrow-left': '<path d="M19 12H5M11 6l-6 6 6 6"/>',
-        'arrow-up': '<path d="M12 19V5M6 11l6-6 6 6"/>',
-        'chevron-right': '<path d="M9 5l7 7-7 7"/>',
-        'external-link-alt': '<path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
-        'home': '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/>',
-        'check': '<path d="M4 12l5 5L20 6"/>',
-        'exclamation-triangle': '<path d="M12 3L2 20h20z"/><path d="M12 9v5M12 17h.01"/>'
-    };
-    function ico(name){
-        var d = ICON_PATHS[name] || ICON_PATHS['file'];
-        return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
-    }
-
-    var NAV_ITEMS = [["Alaxios/lucky-draw.html","lucky-draw","file"]];
-
-    // ================================================================
-    // 过滤规则：不显示 . 开头的文件/文件夹，以及 bak 文件/文件夹
-    // ================================================================
     function shouldExcludePath(path) {
         var parts = String(path || '').split('/');
         for (var i = 0; i < parts.length; i++) {
             var seg = parts[i].toLowerCase();
             if (!seg) continue;
-            if (seg.charAt(0) === '.') return true;   // . 开头的隐藏文件/文件夹
-            if (seg.indexOf('bak') !== -1) return true; // bak 文件/文件夹
+            if (seg.charAt(0) === '.') return true;
+            if (seg.indexOf('bak') !== -1) return true;
         }
         return false;
     }
 
-    // ================================================================
-    // 构建树结构
-    // ================================================================
     function buildTree(items) {
-        var root = { name: '(root)', type: 'folder', path: '', children: [], files: [] };
-
+        var root = { name: '首页', type: 'folder', path: '', children: [], files: [] };
         items.forEach(function(item) {
             if (shouldExcludePath(item[0]) || shouldExcludePath(item[1])) return;
+            var isFolder = item[2] === 'folder';
             var parts = item[0].split('/');
+            // 目录的 index.html 仅用于声明该目录，不额外生成同名子目录
+            if (isFolder && parts[parts.length - 1].toLowerCase() === 'index.html') parts = parts.slice(0, -1);
+            if (!parts.length) return;
             var current = root;
-
             for (var i = 0; i < parts.length - 1; i++) {
-                var childName = parts[i];
+                var seg = parts[i];
                 var found = null;
                 for (var j = 0; j < current.children.length; j++) {
-                    if (current.children[j].name === childName && current.children[j].type === 'folder') {
+                    if (current.children[j].name === seg && current.children[j].type === 'folder') {
                         found = current.children[j];
                         break;
                     }
                 }
                 if (!found) {
-                    found = { name: childName, type: 'folder', path: parts.slice(0, i+1).join('/'), children: [], files: [] };
+                    found = { name: seg, type: 'folder', path: parts.slice(0, i + 1).join('/'), children: [], files: [] };
                     current.children.push(found);
                 }
                 current = found;
             }
-
-            // 最后一部分
             var lastName = parts[parts.length - 1];
-            if (item[2] === 'folder') {
-                current.children.push({ name: item[1], type: 'folder', path: item[0], children: [], files: [] });
+            if (isFolder) {
+                var exists = null;
+                for (var k = 0; k < current.children.length; k++) {
+                    if (current.children[k].name === item[1] && current.children[k].type === 'folder') {
+                        exists = current.children[k];
+                        break;
+                    }
+                }
+                if (!exists) {
+                    current.children.push({ name: item[1], type: 'folder', path: parts.join('/'), children: [], files: [] });
+                }
             } else {
                 current.files.push({ name: item[1], path: item[0], type: 'file' });
             }
         });
-
-        // 排序：文件夹在前
         function sortNode(node) {
             node.children.sort(function(a, b) { return a.name.localeCompare(b.name, 'zh-CN'); });
             node.files.sort(function(a, b) { return a.name.localeCompare(b.name, 'zh-CN'); });
             node.children.forEach(sortNode);
         }
         sortNode(root);
-
         return root;
     }
 
     var navTree = buildTree(NAV_ITEMS);
+    var state = { crumbs: [] };
 
-    // ================================================================
-    // 状态管理
-    // ================================================================
-    var state = {
-        crumbs: [] // 面包屑路径（节点引用）
-    };
+    function esc(str) {
+        return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function hrefFor(path) {
+        return String(path).split('/').map(encodeURIComponent).join('/');
+    }
 
     function getCurrentNode() {
-        if (state.crumbs.length === 0) return navTree;
-        return state.crumbs[state.crumbs.length - 1];
+        return state.crumbs.length ? state.crumbs[state.crumbs.length - 1] : navTree;
     }
 
-    function getParentNode() {
-        if (state.crumbs.length <= 1) return navTree;
-        return state.crumbs[state.crumbs.length - 2];
-    }
-
-    // ================================================================
-    // 颜色工具
-    // ================================================================
-    var avatarColors = [
-        { bg: 'linear-gradient(135deg,#4a3512,#151007)', text: '#f0d29b' },
-        { bg: 'linear-gradient(135deg,#2b3348,#0b0e16)', text: '#d5c19c' },
-        { bg: 'linear-gradient(135deg,#3c2a1a,#100b07)', text: '#f6d9a0' },
-        { bg: 'linear-gradient(135deg,#2d2340,#0d0a14)', text: '#e3cfab' },
-        { bg: 'linear-gradient(135deg,#163430,#071311)', text: '#d9d0b4' },
-        { bg: 'linear-gradient(135deg,#5a421c,#1a1207)', text: '#fff1cf' },
-        { bg: 'linear-gradient(135deg,#1e2f44,#0a101a)', text: '#e8d0a4' },
-        { bg: 'linear-gradient(135deg,#413024,#0f0b08)', text: '#f0d29b' },
-    ];
-
-    function getColor(name) {
-        var hash = 0;
-        for (var i = 0; i < name.length; i++) {
-            hash = name.charCodeAt(i) + ((hash << 5) - hash);
-        }
-        var c = avatarColors[Math.abs(hash) % avatarColors.length];
-        return 'background:' + c.bg + ';color:' + c.text;
-    }
-
-    function getAvatarLetter(name) {
-        return name.charAt(0).toUpperCase();
-    }
-
-    // ================================================================
-    // 渲染函数
-    // ================================================================
-
-    // 渲染卡片列表（首页用）
-    function renderCardGrid(node, containerId, emptyId, emptyMsg) {
-        var container = document.getElementById(containerId);
-        var html = '';
-        var hasContent = false;
-
-        // 先渲染子文件夹
-        for (var i = 0; i < node.children.length; i++) {
-            var child = node.children[i];
-            hasContent = true;
-            var letter = getAvatarLetter(child.name);
-            var count = child.children.length + child.files.length;
-            html += '<div class="item-card" onclick="enterFolder(\'' + child.path + '\')">';
-            html += '  <div class="card-top">';
-            html += '    <div class="item-avatar avatar-folder" style="' + getColor(child.name) + '">' + letter + '</div>';
-            html += '    <div class="item-info">';
-            html += '      <div class="item-name">' + safeHtml(child.name) + '</div>';
-            html += '      <div class="item-path">' + safeHtml(child.path) + '</div>';
-            html += '    </div>';
-            html += '  </div>';
-            html += '  <div class="card-footer">';
-            html += '    <div class="item-meta">';
-            html += '      <span>' + ico('folder') + '' + child.children.length + '</span>';
-            html += '      <span>' + ico('file') + '' + child.files.length + '</span>';
-            html += '    </div>';
-            html += '    <div class="item-badge">' + ico('chevron-right') + ' 浏览</div>';
-            html += '  </div>';
-            html += '</div>';
-        }
-
-        // 再渲染文件
-        for (var j = 0; j < node.files.length; j++) {
-            var file = node.files[j];
-            hasContent = true;
-            var letter = getAvatarLetter(file.name);
-            html += '<div class="item-card" onclick="openFile(\'' + file.path + '\')">';
-            html += '  <div class="card-top">';
-            html += '    <div class="item-avatar avatar-file" style="' + getColor(file.name) + '">' + letter + '</div>';
-            html += '    <div class="item-info">';
-            html += '      <div class="item-name">' + safeHtml(file.name) + '</div>';
-            html += '      <div class="item-path">' + safeHtml(file.path) + '</div>';
-            html += '    </div>';
-            html += '  </div>';
-            html += '  <div class="card-footer">';
-            html += '    <div class="item-meta"><span>' + ico('file-code') + ' HTML</span></div>';
-            html += '    <div class="item-badge file-badge">' + ico('external-link-alt') + ' 打开</div>';
-            html += '  </div>';
-            html += '</div>';
-        }
-
-        container.innerHTML = html;
-
-        if (!hasContent) {
-            document.getElementById(emptyId).style.display = 'block';
-            document.getElementById(emptyId).querySelector('p').textContent = emptyMsg || '暂无内容';
-        } else {
-            document.getElementById(emptyId).style.display = 'none';
-        }
-    }
-
-    // 渲染详情视图
-    function renderDetail(node) {
-        var container = document.getElementById('detailContent');
-        var html = '';
-        var hasContent = false;
-
-        // 文件夹卡片
-        if (node.children.length > 0) {
-            html += '<div class="children-grid">';
-            for (var i = 0; i < node.children.length; i++) {
-                var child = node.children[i];
-                hasContent = true;
-                var letter = getAvatarLetter(child.name);
-                var subCount = child.children.length + child.files.length;
-                var subText = subCount + ' 项';
-                html += '<div class="child-card" onclick="enterFolder(\'' + child.path + '\')">';
-                html += '  <div class="child-avatar" style="' + getColor(child.name) + '">' + letter + '</div>';
-                html += '  <div class="child-info">';
-                html += '    <div class="child-name">' + safeHtml(child.name) + '</div>';
-                html += '    <div class="child-meta">' + subText + '</div>';
-                html += '  </div>';
-                html += '  <span class="child-arrow">' + ico('chevron-right') + '</span>';
-                html += '</div>';
-            }
-            html += '</div>';
-        }
-
-        // 文件列表
-        if (node.files.length > 0) {
-            if (node.children.length > 0) {
-                html += '<div class="section-divider">' + ico('file-lines') + ' 文件</div>';
-            }
-            html += '<div class="file-list">';
-            for (var j = 0; j < node.files.length; j++) {
-                var file = node.files[j];
-                hasContent = true;
-                var ext = 'html';
-                var idx = file.path.lastIndexOf('.');
-                if (idx !== -1) ext = file.path.substring(idx + 1);
-                html += '<a href="' + safeAttr(file.path) + '" class="file-item" target="_blank">' +
-                            '<span class="file-icon">' + ico('file') + '</span>' +
-                            '<span class="file-name">' + safeHtml(file.name) + '</span>' +
-                            '<span class="file-ext">' + ext + '</span>' +
-                        '</a>';
-            }
-            html += '</div>';
-        }
-
-        container.innerHTML = html;
-
-        // 更新标题
-        document.getElementById('detailTitle').textContent = node.name;
-        var subText = '';
-        if (node.children.length > 0) subText += node.children.length + ' 个文件夹';
-        if (node.files.length > 0) {
-            if (subText) subText += ' · ';
-            subText += node.files.length + ' 个文件';
-        }
-        document.getElementById('detailSubtitle').textContent = subText || '空目录';
-        document.getElementById('detailAvatar').setAttribute('style', getColor(node.name));
-        document.getElementById('detailAvatar').textContent = getAvatarLetter(node.name);
-        document.getElementById('detailAvatar').className = 'detail-avatar';
-
-        document.getElementById('emptyDetail').style.display = hasContent ? 'none' : 'block';
-
-        // 更新面包屑
-        updateBreadcrumb();
-
-        // 切换视图
-        document.getElementById('viewHome').classList.remove('active');
-        document.getElementById('viewDetail').classList.add('active');
-        document.getElementById('searchArea').style.display = 'none';
-    }
-
-    // ================================================================
-    // 导航操作
-    // ================================================================
-
-    // 进入子文件夹
-    function enterFolder(path) {
-        var node = findNodeByPath(path);
-        if (!node) return;
-        state.crumbs.push(node);
-        renderDetail(node);
-        updateBadge();
-    }
-
-    // 打开文件
-    function openFile(path) {
-        window.open(path, '_blank');
-    }
-
-    // 返回上级
-    function goBack() {
-        if (state.crumbs.length <= 1) {
-            goHome();
-            return;
-        }
-        state.crumbs.pop();
-        var node = getCurrentNode();
-        renderDetail(node);
-        updateBadge();
-    }
-
-    // 回到首页
-    function goHome() {
-        state.crumbs = [];
-        document.getElementById('viewDetail').classList.remove('active');
-        document.getElementById('viewHome').classList.add('active');
-        document.getElementById('searchArea').style.display = 'block';
-        updateBreadcrumb();
-        updateBadge();
-        var query = document.getElementById('searchInput').value.trim();
-        if (query) handleSearch(query);
-        else renderCardGrid(navTree, 'homeGrid', 'emptyHome', '暂无内容');
-    }
-
-    // 根据路径查找节点
     function findNodeByPath(path) {
         var parts = path.split('/');
         var current = navTree;
         for (var i = 0; i < parts.length; i++) {
             var found = null;
             for (var j = 0; j < current.children.length; j++) {
-                if (current.children[j].name === parts[i]) {
-                    found = current.children[j];
-                    break;
-                }
+                if (current.children[j].name === parts[i]) { found = current.children[j]; break; }
             }
             if (!found) return null;
             current = found;
@@ -704,228 +570,271 @@
         return current;
     }
 
-    // ================================================================
-    // 面包屑
-    // ================================================================
-    function updateBreadcrumb() {
-        var bcExtra = document.getElementById('bcExtra');
-        if (state.crumbs.length === 0) {
-            bcExtra.innerHTML = '';
-            document.getElementById('bcHome').className = 'breadcrumb-item active';
-            return;
-        }
-
-        document.getElementById('bcHome').className = 'breadcrumb-item';
-
-        var html = '';
-        for (var i = 0; i < state.crumbs.length; i++) {
-            var crumb = state.crumbs[i];
-            var isLast = (i === state.crumbs.length - 1);
-            html += ' <span class="breadcrumb-sep">›</span> ';
-            if (isLast) {
-                html += '<span class="breadcrumb-item active">' + safeHtml(crumb.name) + '</span>';
-            } else {
-                // Create a closure to capture the index
-                var idx = i;
-                var callback = 'javascript:goToCrumb(' + idx + ')';
-                html += '<span class="breadcrumb-item" onclick="goToCrumb(' + idx + ')">' + safeHtml(crumb.name) + '</span>';
-            }
-        }
-        bcExtra.innerHTML = html;
+    function countFiles(node) {
+        var n = node.files.length;
+        node.children.forEach(function(c) { n += countFiles(c); });
+        return n;
     }
 
-    function goToCrumb(index) {
-        state.crumbs = state.crumbs.slice(0, index + 1);
-        var node = getCurrentNode();
-        renderDetail(node);
-        updateBadge();
+    // 递归收集某类目下所有 HTML 页面，并记录相对该类目的子路径
+    function collectPages(node, prefix) {
+        var out = [];
+        node.files.forEach(function(f) {
+            out.push({ name: f.name, path: f.path, subPath: prefix || '' });
+        });
+        node.children.forEach(function(c) {
+            out = out.concat(collectPages(c, prefix ? prefix + '/' + c.name : c.name));
+        });
+        return out;
     }
 
-    // ================================================================
-    // 更新徽章
-    // ================================================================
-    function updateBadge() {
-        var badge = document.getElementById('levelBadge');
-        if (state.crumbs.length === 0) {
-            badge.textContent = '首页';
+    function renderFolderRow(child) {
+        return '<button class="tile" type="button" data-enter="' + esc(child.path) + '" title="' + esc(child.name) + ' · ' + countFiles(child) + ' 个页面">' +
+                 '<svg class="tile-icon tile-icon-folder"><use href="#ic-tile-folder"></use></svg>' +
+                 '<span class="tile-text"><span class="tile-name">' + esc(child.name) + '</span>' +
+                 '<span class="tile-sub">' + countFiles(child) + ' 个页面</span></span>' +
+               '</button>';
+    }
+
+    function tileIconFor(path) {
+        var ext = String(path).split('.').pop().toLowerCase();
+        if (ext === 'html' || ext === 'htm') return 'ic-tile-html';
+        if (ext === 'ps1' || ext === 'bat' || ext === 'cmd' || ext === 'js') return 'ic-tile-script';
+        if (ext === 'png' || ext === 'jpg' || ext === 'jpeg' || ext === 'webp' || ext === 'gif' || ext === 'svg') return 'ic-tile-image';
+        return 'ic-tile-doc';
+    }
+
+    // 苹果通讯录式头像：由文件名生成首字母与固定色块
+    var CONTACT_COLORS = ['#007aff', '#34c759', '#ff9500', '#af52de', '#ff2d55', '#5ac8fa', '#5856d6', '#30b0c7', '#ff3b30'];
+    function contactInitials(name) {
+        var base = String(name || '').replace(/\.[^.]+$/, '').trim();
+        if (!base) return '?';
+        if (/[\u4e00-\u9fa5]/.test(base)) return base.slice(0, 2);
+        var parts = base.split(/[\s_\-]+/).filter(Boolean);
+        if (parts.length > 1) return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+        return base.charAt(0).toUpperCase();
+    }
+    var contactColorCache = {};
+    function contactColor(key) {
+        if (!contactColorCache[key]) {
+            contactColorCache[key] = CONTACT_COLORS[Math.floor(Math.random() * CONTACT_COLORS.length)];
+        }
+        return contactColorCache[key];
+    }
+
+    function renderFileRow(file) {
+        var ext = String(file.path).split('.').pop().toLowerCase();
+        var isHtml = ext === 'html' || ext === 'htm';
+        var badge = isHtml
+            ? '<span class="tile-badge" style="background:' + contactColor(file.path) + '">' + esc(contactInitials(file.name)) + '</span>'
+            : '<svg class="tile-icon"><use href="#' + tileIconFor(file.path) + '"></use></svg>';
+        var displayName = file.name + (ext ? '.' + ext : '');
+        return '<a class="tile file-tile" href="' + esc(hrefFor(file.path)) + '" target="_blank" rel="noopener" title="' + esc(file.path) + '">' +
+                 badge +
+                 '<span class="tile-text"><span class="tile-name">' + esc(displayName) + '</span>' +
+                 '<span class="tile-sub">' + esc(file.path) + '</span></span>' +
+               '</a>';
+    }
+
+    function renderSection(title, countText, rowsHtml, emptyText, isFile) {
+        if (!rowsHtml) return '';
+        return '<section class="fm-section' + (isFile ? ' files-section' : '') + '">' +
+                 '<div class="fm-head"><span>' + esc(title) + '</span><span>' + esc(countText) + '</span></div>' +
+                 '<div class="tile-grid' + (isFile ? ' file-grid' : '') + '">' + rowsHtml + '</div>' +
+               '</section>';
+    }
+
+    function renderHome() {
+        var query = document.getElementById('searchInput').value.trim().toLowerCase();
+        document.getElementById('clearSearchBtn').hidden = query === '';
+        var folders, files;
+
+        if (query) {
+            files = collectPages(navTree, '').filter(function(f) {
+                return f.name.toLowerCase().indexOf(query) !== -1 || f.path.toLowerCase().indexOf(query) !== -1;
+            });
+            folders = [];
+            (function findFolders(node) {
+                node.children.forEach(function(c) {
+                    if (c.name.toLowerCase().indexOf(query) !== -1) folders.push(c);
+                    findFolders(c);
+                });
+            })(navTree);
         } else {
-            var node = getCurrentNode();
-            var depth = state.crumbs.length;
-            var prefix = '✦';
-            badge.textContent = prefix + ' ' + node.name;
+            folders = navTree.children;
+            files = navTree.files;
         }
+
+        var folderRows = folders.length ? folders.map(renderFolderRow).join('') : '';
+        var fileRows = files.length ? files.map(renderFileRow).join('') : '';
+        document.getElementById('homeList').innerHTML =
+            renderSection('文件夹', folders.length + ' 个', folderRows, query ? '没有匹配的文件夹' : '暂无文件夹') +
+            renderSection('文件', files.length + ' 个', fileRows, query ? '没有匹配的文件' : '暂无文件', true);
+        document.getElementById('homeEmpty').textContent = query ? '没有找到匹配的页面' : '暂无内容';
+        document.getElementById('homeEmpty').hidden = folders.length + files.length > 0;
+        updateSummary();
     }
 
-    // ================================================================
-    // 搜索
-    // ================================================================
-    function handleSearch(value) {
-        if (state.crumbs.length > 0) return;
+    function renderDetail(node) {
+        var folderRows = node.children.length ? node.children.map(renderFolderRow).join('') : '';
+        var fileRows = node.files.length ? node.files.map(renderFileRow).join('') : '';
+        var html = renderSection('文件夹', node.children.length + ' 个', folderRows, '暂无子文件夹') +
+                   renderSection('文件', node.files.length + ' 个', fileRows, '暂无文件', true);
+        document.getElementById('detailList').innerHTML = html;
+        document.getElementById('detailEmpty').hidden = html !== '';
+        document.getElementById('pageTitle').textContent = node.name;
+        updateSummary();
+        document.getElementById('searchBox').hidden = true;
+        document.getElementById('viewHome').classList.remove('active');
+        document.getElementById('viewDetail').classList.add('active');
+        renderBreadcrumb();
+    }
 
-        var query = value.trim().toLowerCase();
-        document.getElementById('searchClear').classList.toggle('visible', query.length > 0);
-
-        if (query === '') {
-            renderCardGrid(navTree, 'homeGrid', 'emptyHome', '暂无内容');
+    function renderBreadcrumb() {
+        var el = document.getElementById('breadcrumb');
+        if (!state.crumbs.length) {
+            el.classList.remove('visible');
+            el.innerHTML = '';
             return;
         }
-
-        // 搜索所有节点
-        var results = searchTree(navTree, query);
-        renderCardGrid({ children: results.folders, files: results.files }, 'homeGrid', 'emptyHome', '没有匹配的结果');
-    }
-
-    function searchTree(node, query) {
-        var folders = [];
-        var files = [];
-
-        node.children.forEach(function(child) {
-            if (child.name.toLowerCase().indexOf(query) !== -1) {
-                folders.push(child);
+        var html = '<button class="crumb" type="button" data-go="root">首页</button>';
+        state.crumbs.forEach(function(c, i) {
+            html += '<span class="crumb-sep">›</span>';
+            if (i === state.crumbs.length - 1) {
+                html += '<span class="crumb current">' + esc(c.name) + '</span>';
             } else {
-                var sub = searchTree(child, query);
-                if (sub.folders.length > 0 || sub.files.length > 0) {
-                    // Don't add, just search deeper
-                }
-            }
-            // Also search deeper
-            var deeper = searchTree(child, query);
-            deeper.folders.forEach(function(f) { folders.push(f); });
-            deeper.files.forEach(function(f) { files.push(f); });
-        });
-
-        node.files.forEach(function(file) {
-            if (file.name.toLowerCase().indexOf(query) !== -1) {
-                files.push(file);
+                html += '<button class="crumb" type="button" data-go="' + i + '">' + esc(c.name) + '</button>';
             }
         });
-
-        return { folders: folders, files: files };
+        el.innerHTML = html;
+        el.classList.add('visible');
     }
 
-    function clearSearch() {
+    function goHome() {
+        state.crumbs = [];
         document.getElementById('searchInput').value = '';
-        handleSearch('');
-        document.getElementById('searchInput').focus();
+        document.getElementById('viewDetail').classList.remove('active');
+        document.getElementById('viewHome').classList.add('active');
+        document.getElementById('searchBox').hidden = false;
+        document.getElementById('pageTitle').textContent = '';
+        renderBreadcrumb();
+        renderHome();
+        updateSummary();
     }
 
-    // ================================================================
-    // 统计
-    // ================================================================
-    function calcStats(node) {
-        var folders = node.children.length;
-        var files = node.files.length;
-        for (var i = 0; i < node.children.length; i++) {
-            var sub = calcStats(node.children[i]);
-            folders += sub.folders;
-            files += sub.files;
-        }
-        return { folders: folders, files: files };
+    function enterFolder(path) {
+        var node = findNodeByPath(path);
+        if (!node) return;
+        state.crumbs.push(node);
+        renderDetail(node);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function updateStats() {
-        var stats = calcStats(navTree);
-        var el = function(id) { return document.getElementById(id); };
-        el('totalFolders').textContent = stats.folders;
-        el('totalFiles').textContent = stats.files;
-        el('ftFolders').textContent = stats.folders;
-        el('ftFiles').textContent = stats.files;
+    function updateSummary() {
+        var node = getCurrentNode();
+        var folders = state.crumbs.length ? node.children.length : navTree.children.length;
+        var pages = state.crumbs.length ? node.files.length : countFiles(navTree);
+        document.getElementById('topSummary').textContent = folders + ' 个类目 · ' + pages + ' 个页面';
     }
 
-    // ================================================================
-    // 工具函数
-    // ================================================================
-    function safeHtml(str) {
-        var d = document.createElement('div');
-        d.appendChild(document.createTextNode(str));
-        return d.innerHTML;
-    }
-
-    function safeAttr(str) {
-        return str.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
-
-    // 从 GitHub API 实时拉取最新文件列表并重新渲染导航
     function refreshFromGithub() {
         var btn = document.getElementById('refreshBtn');
-        if (!btn || btn.classList.contains('loading')) return;
-
+        if (btn.classList.contains('loading')) return;
         btn.classList.add('loading');
-        btn.innerHTML = '' + ico('sync-alt') + ' 加载中…';
+        btn.querySelector('span').textContent = '加载中';
 
-        var apiUrl = 'https://api.github.com/repos/Knightsmith/Alexios/git/trees/main?recursive=1';
-
-        fetch(apiUrl)
+        fetch('https://api.github.com/repos/Knightsmith/Alexios/git/trees/main?recursive=1')
             .then(function(res) {
                 if (!res.ok) throw new Error('API 请求失败: ' + res.status);
                 return res.json();
             })
             .then(function(data) {
-                var raw = data.tree;
-                var newItems = [];
-                raw.forEach(function(node) {
+                var items = [];
+                data.tree.forEach(function(node) {
                     var p = node.path;
                     if (!p.endsWith('.html')) return;
                     if (p === 'index.html' || p === 'nav-template.html') return;
                     if (shouldExcludePath(p)) return;
-
                     var parts = p.split('/');
                     var dir = parts.length > 1 ? parts.slice(0, -1).join('/') : '';
-                    var fn  = parts[parts.length - 1].replace('.html', '');
-
-                    var type, name;
+                    var fn = parts[parts.length - 1].replace('.html', '');
                     if (fn === 'index' && dir) {
-                        type = 'folder';
-                        name = dir.split('/').pop();
+                        items.push([p, dir.split('/').pop(), 'folder']);
                     } else {
-                        type = 'file';
-                        name = fn;
+                        items.push([p, fn, 'file']);
                     }
-                    newItems.push([p, name, type]);
                 });
-
-                // 替换全局数据并重建树
-                NAV_ITEMS = newItems;
+                items.sort(function(a, b) {
+                    if (a[2] !== b[2]) return a[2] === 'folder' ? -1 : 1;
+                    return a[1].localeCompare(b[1], 'zh-CN');
+                });
+                NAV_ITEMS = items;
                 navTree = buildTree(NAV_ITEMS);
-
-                // 重置到首页视图
-                document.getElementById('searchInput').value = '';
-                document.getElementById('searchClear').classList.remove('visible');
-                state.crumbs = [];
-                document.getElementById('viewDetail').classList.remove('active');
-                document.getElementById('viewHome').classList.add('active');
-                document.getElementById('searchArea').style.display = 'block';
-                updateBreadcrumb();
-                updateBadge();
-                renderCardGrid(navTree, 'homeGrid', 'emptyHome', '暂无内容');
-                updateStats();
-
-                // 完成反馈
+                goHome();
                 btn.classList.remove('loading');
-                btn.innerHTML = '' + ico('check') + ' 已刷新';
-                setTimeout(function() { btn.innerHTML = '' + ico('sync-alt') + ' 刷新'; }, 2000);
+                btn.querySelector('span').textContent = '已刷新';
+                setTimeout(function() { btn.querySelector('span').textContent = '刷新'; }, 2000);
             })
             .catch(function(err) {
                 btn.classList.remove('loading');
-                btn.innerHTML = '' + ico('exclamation-triangle') + ' 失败';
-                setTimeout(function() { btn.innerHTML = '' + ico('sync-alt') + ' 刷新'; }, 2500);
+                btn.querySelector('span').textContent = '失败';
+                setTimeout(function() { btn.querySelector('span').textContent = '刷新'; }, 2500);
                 console.error('刷新导航失败:', err);
             });
     }
 
-    function scrollToTop() {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    var viewMode = 'list';
+    try { viewMode = localStorage.getItem('alexios-view') === 'grid' ? 'grid' : 'list'; } catch (e) {}
+    function applyViewMode() {
+        document.body.classList.toggle('list-mode', viewMode === 'list');
+        var segs = document.querySelectorAll('#viewSwitch .seg');
+        for (var i = 0; i < segs.length; i++) {
+            segs[i].classList.toggle('active', segs[i].getAttribute('data-mode') === viewMode);
+        }
     }
 
-    // ================================================================
-    // 初始化
-    // ================================================================
     document.addEventListener('DOMContentLoaded', function() {
-        document.querySelectorAll('[data-ico]').forEach(function(el){
-            el.outerHTML = ico(el.getAttribute('data-ico'));
+        applyViewMode();
+        document.getElementById('viewSwitch').addEventListener('click', function(e) {
+            var seg = e.target.closest('.seg');
+            if (!seg) return;
+            viewMode = seg.getAttribute('data-mode');
+            try { localStorage.setItem('alexios-view', viewMode); } catch (err) {}
+            applyViewMode();
         });
-        renderCardGrid(navTree, 'homeGrid', 'emptyHome', '暂无内容');
-        updateStats();
+        document.getElementById('brandBtn').addEventListener('click', goHome);
+        document.getElementById('topHomeBtn').addEventListener('click', goHome);
+        document.getElementById('topTopBtn').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        document.getElementById('refreshBtn').addEventListener('click', refreshFromGithub);
+
+        var searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', renderHome);
+        document.getElementById('clearSearchBtn').addEventListener('click', function() {
+            searchInput.value = '';
+            renderHome();
+            searchInput.focus();
+        });
+
+        document.querySelector('.main').addEventListener('click', function(e) {
+            var enterBtn = e.target.closest('[data-enter]');
+            if (enterBtn) enterFolder(enterBtn.getAttribute('data-enter'));
+        });
+
+        document.getElementById('breadcrumb').addEventListener('click', function(e) {
+            var crumb = e.target.closest('[data-go]');
+            if (!crumb) return;
+            var go = crumb.getAttribute('data-go');
+            if (go === 'root') goHome();
+            else {
+                state.crumbs = state.crumbs.slice(0, Number(go) + 1);
+                renderDetail(getCurrentNode());
+            }
+        });
+
+        renderHome();
+        updateSummary();
     });
     </script>
 </body>
